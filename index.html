@@ -239,22 +239,38 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      width: clamp(230px, 34vh, 380px) !important;
+      height: clamp(230px, 34vh, 380px) !important;
+      max-width: none !important;
+      max-height: none !important;
+      padding: 0 !important;
       animation: tokenFloat 5.2s ease-in-out infinite;
       will-change: transform;
+    }
+
+    #heroTokenImg,
+    #heroTokenFallback,
+    #heroTokenFallback svg {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      display: block;
     }
 
     .hero-cosmic-aura {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 132%;
-      height: 132%;
+      width: 128%;
+      height: 128%;
       border-radius: 9999px;
       background: radial-gradient(
         circle,
-        rgba(232, 121, 249, 0.55) 0%,
-        rgba(147, 51, 234, 0.36) 35%,
-        rgba(56, 189, 248, 0.16) 60%,
+        rgba(232, 121, 249, 0.52) 0%,
+        rgba(147, 51, 234, 0.34) 35%,
+        rgba(56, 189, 248, 0.14) 60%,
         transparent 75%
       );
       filter: blur(26px);
@@ -263,31 +279,29 @@
       animation: auraPulse 4.6s ease-in-out infinite;
     }
 
-    .hero-lens-flare {
-      position: absolute;
-      top: 23%;
-      left: 71%;
-      width: 110px;
-      height: 110px;
-      pointer-events: none;
-      z-index: 3;
-      animation: flareTwinkle 3.8s ease-in-out infinite;
-    }
-
     /* ==========================================================================
-       FORTNITE REWARD ITEM CARDS (Bottom Center)
+       FORTNITE REWARD ITEM CARDS (Bottom Center - Large Crisp Token View)
        ========================================================================== */
     .fn-reward-card {
       position: relative;
-      background: radial-gradient(circle at 50% 42%, #3b2678 0%, #1d1649 58%, #100d30 100%);
-      border: 2px solid rgba(139, 92, 246, 0.55);
-      border-radius: 6px;
+      width: clamp(135px, 18vh, 210px) !important;
+      height: clamp(135px, 18vh, 210px) !important;
+      max-width: none !important;
+      max-height: none !important;
+      padding: 0 !important;
+      background: radial-gradient(circle at 50% 45%, rgba(88, 72, 168, 0.72) 0%, rgba(42, 40, 108, 0.78) 65%, rgba(24, 24, 72, 0.88) 100%);
+      backdrop-filter: blur(6px);
+      border: 2px solid rgba(165, 180, 252, 0.42);
+      border-radius: 10px;
       box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.55),
-        inset 0 0 18px rgba(168, 85, 247, 0.25);
+        0 10px 26px rgba(0, 0, 0, 0.55),
+        inset 0 0 20px rgba(168, 85, 247, 0.25);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
       cursor: pointer;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .fn-reward-card::after {
@@ -298,23 +312,41 @@
       right: 0;
       height: 4px;
       background: linear-gradient(90deg, #60a5fa, #e879f9, #60a5fa);
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .fn-reward-card:hover {
-      transform: translateY(-4px) scale(1.04);
-      border-color: #ffffff;
+      transform: translateY(-4px) scale(1.03);
+      border-color: rgba(255, 255, 255, 0.9);
       box-shadow:
         0 14px 30px rgba(168, 85, 247, 0.45),
         0 0 0 2px rgba(255, 255, 255, 0.75);
     }
 
     .fn-reward-card.selected {
-      border-color: #ffffff;
+      border: 3px solid #ffffff;
       box-shadow:
-        0 0 22px rgba(217, 70, 239, 0.65),
-        0 0 0 2px #ffffff;
-      transform: translateY(-2px) scale(1.03);
+        0 0 26px rgba(255, 255, 255, 0.45),
+        0 0 32px rgba(217, 70, 239, 0.65);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .card-token-img,
+    .card-token-fallback,
+    .card-token-fallback svg {
+      width: 86% !important;
+      height: 86% !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      display: block;
+      filter: drop-shadow(0 4px 12px rgba(168, 85, 247, 0.55));
+      transition: transform 0.2s ease;
+    }
+
+    .fn-reward-card:hover .card-token-img,
+    .fn-reward-card:hover .card-token-fallback {
+      transform: scale(1.05);
     }
 
     /* ==========================================================================
@@ -403,7 +435,7 @@
   <!-- 2. USER BACKGROUND IMAGE: fond.png -->
   <img
     id="bgImage"
-    src="fond.png"
+    src="./fond.png"
     alt="Galaxy Background"
     class="custom-bg-image"
     onerror="this.style.display='none';"
@@ -446,51 +478,51 @@
       <!-- LEFT COLUMN: UNLOCKED TITLE & DESCRIPTION (~30%) -->
       <section class="hidden lg:flex lg:col-span-4 xl:col-span-4 flex-col items-start text-left max-w-[440px] mx-0">
         <h1 class="fn-headline text-[2.4rem] xl:text-[3.35rem] text-white tracking-wide mb-3">
-          INFINITE SHOP<br />
-          ACCESS<br />
-          UNLOCKED!
+          ACCÈS INFINI<br />
+          À LA BOUTIQUE<br />
+          DÉBLOQUÉ !
         </h1>
 
         <p class="fn-body-copy text-[0.86rem] xl:text-[0.95rem] font-normal mb-4">
-          Invade the Fortnite Item Shop - twice! Activate the Infinite Shop once in 2026 and once in 2027. Each time, you can claim anything sold for V-Bucks in the Fortnite Item Shop for free for 14 days from activation. Real money offers, gifting, and passes levels/rewards are excluded, and you can only claim one free sidekick you do not already own. This reward is not transferable.
+          Envahissez la boutique d'objets Fortnite... deux fois ! Activez la boutique infinie une fois en 2026 et une fois en 2027. À chaque fois, vous pourrez obtenir gratuitement n'importe lequel des objets vendus avec des V-Bucks dans la boutique d'objets Fortnite. Les offres en argent réel, les cadeaux et les récompenses des passes sont exclus, et vous ne pouvez obtenir qu'un seul acolyte gratuit que vous ne possédez pas déjà. Cette récompense n'est pas transférable.
         </p>
 
         <p class="fn-body-copy text-[0.86rem] xl:text-[0.95rem] font-normal">
-          Protect your account! Learn more about Two-Factor Authentication (enable it if you haven't done so already) and keep your account secure at: <span class="font-medium text-white">fn.gg/2FA</span>
+          Protégez votre compte ! Apprenez-en davantage sur l'authentification à deux facteurs (activez-la si ce n'est pas déjà fait) et protégez votre compte sur : <span class="font-medium text-white">fn.gg/2FA</span>
         </p>
       </section>
 
       <!-- CENTER COLUMN: HERO FLOATING COIN / TOKEN (~40%) -->
       <section class="lg:col-span-5 xl:col-span-5 flex items-center justify-center py-1">
-        <div class="hero-token-wrapper w-[230px] h-[230px] sm:w-[290px] sm:h-[290px] lg:w-[32vh] lg:h-[32vh] max-w-[360px] max-h-[360px]">
+        <div id="center-token-wrap" class="hero-token-wrapper">
           <!-- Ambient Pink/Purple/Cyan Glow (No star/flare) -->
           <div class="hero-cosmic-aura"></div>
 
           <!-- User Token Image: token.png -->
           <img
             id="heroTokenImg"
-            src="token.png"
+            src="./token.png"
             alt="Infinite Shop Token"
-            class="relative z-10 w-full h-full object-contain drop-shadow-[0_16px_38px_rgba(168,85,247,0.55)]"
+            class="relative z-10 drop-shadow-[0_16px_38px_rgba(168,85,247,0.55)]"
             onerror="handleTokenError(this, 'heroTokenFallback')"
           />
 
           <!-- Built-in SVG Fallback Emblem (only shown if token.png is not yet in folder) -->
-          <div id="heroTokenFallback" class="hidden relative z-10 w-full h-full flex items-center justify-center"></div>
+          <div id="heroTokenFallback" class="hidden relative z-10 flex items-center justify-center"></div>
         </div>
       </section>
 
       <!-- RIGHT COLUMN: SELECTED REWARD DETAILS (~30%) -->
       <section class="hidden lg:flex lg:col-span-3 xl:col-span-3 flex-col items-start text-left max-w-[360px] pl-4">
         <span id="detailCategory" class="fn-sub-category text-[0.78rem] xl:text-[0.84rem] mb-1">
-          INFINITE SHOP
+          BOUTIQUE INFINIE
         </span>
         <h2 id="detailTitle" class="fn-headline text-[1.95rem] xl:text-[2.45rem] text-white mb-2">
-          INFINITE SHOP<br />
-          ACCESS (2026)
+          ACCÈS INFINI AUX<br />
+          BOUTIQUES (2026)
         </h2>
         <p id="detailDesc" class="fn-body-copy text-[0.86rem] xl:text-[0.95rem] font-normal">
-          Invade the Fortnite Item Shop for 14 days from activation.
+          Envahissez la boutique d'objets pendant 14 jours à compter de l'activation.
         </p>
       </section>
 
@@ -506,16 +538,16 @@
           type="button"
           onclick="selectCard(0)"
           id="rewardCard0"
-          aria-label="Infinite Shop Access 2026"
+          aria-label="Accès infini aux boutiques 2026"
           class="fn-reward-card selected focus:outline-none"
         >
           <img
-            src="token.png"
-            alt="2026 Token"
+            src="./token.png"
+            alt="Jeton 2026"
             class="card-token-img"
             onerror="handleTokenError(this, 'cardFallback0')"
           />
-          <div id="cardFallback0" class="hidden w-[82%] h-[82%] flex items-center justify-center"></div>
+          <div id="cardFallback0" class="hidden card-token-fallback flex items-center justify-center"></div>
         </button>
 
         <!-- Card 2: 2027 Access -->
@@ -523,16 +555,16 @@
           type="button"
           onclick="selectCard(1)"
           id="rewardCard1"
-          aria-label="Infinite Shop Access 2027"
+          aria-label="Accès infini aux boutiques 2027"
           class="fn-reward-card focus:outline-none"
         >
           <img
-            src="token.png"
-            alt="2027 Token"
+            src="./token.png"
+            alt="Jeton 2027"
             class="card-token-img"
             onerror="handleTokenError(this, 'cardFallback1')"
           />
-          <div id="cardFallback1" class="hidden w-[82%] h-[82%] flex items-center justify-center"></div>
+          <div id="cardFallback1" class="hidden card-token-fallback flex items-center justify-center"></div>
         </button>
       </div>
 
@@ -674,14 +706,14 @@
        ========================================================================== */
     const rewardDetails = [
       {
-        category: 'INFINITE SHOP',
-        title: 'INFINITE SHOP<br />ACCESS (2026)',
-        desc: 'Invade the Fortnite Item Shop for 14 days from activation.'
+        category: 'BOUTIQUE INFINIE',
+        title: 'ACCÈS INFINI AUX<br />BOUTIQUES (2026)',
+        desc: "Envahissez la boutique d'objets pendant 14 jours à compter de l'activation."
       },
       {
-        category: 'INFINITE SHOP',
-        title: 'INFINITE SHOP<br />ACCESS (2027)',
-        desc: 'Invade the Fortnite Item Shop for 14 days from activation in 2027.'
+        category: 'BOUTIQUE INFINIE',
+        title: 'ACCÈS INFINI AUX<br />BOUTIQUES (2027)',
+        desc: "Envahissez la boutique d'objets pendant 14 jours à compter de l'activation en 2027."
       }
     ];
 
