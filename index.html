@@ -1,22 +1,22 @@
 ```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fortnite - Infinite Shop Access Unlocked!</title>
+  <title>Fortnite - Accès Infini à la Boutique Débloqué !</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Anton (Fortnite Burbank-style condensed headline) & Inter (Clean UI body) -->
+  <!-- Google Fonts: Anton (Typographie condensée style Fortnite) & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
-       BASE & CUSTOM VARIABLES
+       VARIABLES & CONFIGURATION GLOBALE (100vw x 100vh SANS DÉFILEMENT)
        ========================================================================== */
     :root {
       --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
@@ -31,7 +31,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
+      width: 100vw;
       height: 100vh;
       overflow: hidden;
       background-color: #050616;
@@ -40,270 +40,224 @@
     }
 
     /* ==========================================================================
-       BACKGROUND LAYER (Prioritizes fond.png with cosmic galaxy fallback)
+       ARRIÈRE-PLAN GALAXIE (./fond.png + SECOURS COSMIQUE HAUTE DÉFINITION)
        ========================================================================== */
-    .galaxy-backdrop {
+    .galaxy-fallback {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
       z-index: 0;
       background-color: #050616;
-      /* Fallback rich deep-space galaxy gradient matching the video */
       background-image:
-        radial-gradient(circle at 50% 42%, rgba(168, 56, 255, 0.34) 0%, rgba(76, 29, 149, 0.22) 26%, rgba(14, 22, 68, 0.45) 55%, rgba(4, 5, 18, 0.94) 100%),
-        radial-gradient(ellipse at 22% 30%, rgba(56, 189, 248, 0.14) 0%, transparent 50%),
-        radial-gradient(ellipse at 78% 72%, rgba(217, 70, 239, 0.16) 0%, transparent 55%),
-        linear-gradient(180deg, #070922 0%, #0b0d2e 48%, #040514 100%);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+        radial-gradient(circle at 50% 38%, rgba(168, 56, 255, 0.38) 0%, rgba(88, 28, 135, 0.24) 28%, rgba(15, 23, 74, 0.48) 56%, rgba(4, 5, 18, 0.96) 100%),
+        radial-gradient(ellipse at 20% 28%, rgba(56, 189, 248, 0.16) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(217, 70, 239, 0.18) 0%, transparent 55%),
+        linear-gradient(180deg, #070922 0%, #0b0d2e 50%, #040514 100%);
     }
 
-    /* Actual user image layer: fond.png */
-    .custom-bg-image {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: 1;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
-    }
-
-    /* Subtle dark vignette for authentic Fortnite UI contrast */
-    .vignette-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 45%, transparent 38%, rgba(3, 4, 15, 0.62) 100%),
-        linear-gradient(90deg, rgba(4, 5, 18, 0.52) 0%, transparent 32%, transparent 68%, rgba(4, 5, 18, 0.45) 100%);
-    }
-
-    /* Animated Starfield Canvas (visible when fond.png is missing or transparent) */
     #starfield-canvas {
       position: fixed;
       inset: 0;
-      z-index: 1;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
       pointer-events: none;
     }
 
+    .custom-bg-image {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Vignettage subtil pour une lisibilité parfaite des textes blancs */
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 42%, transparent 40%, rgba(3, 4, 15, 0.6) 100%),
+        linear-gradient(90deg, rgba(4, 5, 18, 0.56) 0%, transparent 32%, transparent 68%, rgba(4, 5, 18, 0.48) 100%);
+    }
+
     /* ==========================================================================
-       TYPOGRAPHY (Fortnite Authentic Styling)
+       TYPOGRAPHIE STYLE FORTNITE
        ========================================================================== */
     .fn-headline {
       font-family: var(--font-display);
       text-transform: uppercase;
       letter-spacing: 0.025em;
-      line-height: 0.96;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+      line-height: 0.95;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.62);
     }
 
-    .fn-sub-category {
+    .fn-eyebrow {
       font-family: var(--font-body);
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-weight: 800;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: #a5a8d6;
+      color: #a5b4fc;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
     }
 
     .fn-body-copy {
-      color: rgba(241, 244, 255, 0.92);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-      line-height: 1.48;
+      color: rgba(244, 246, 255, 0.94);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72);
+      line-height: 1.46;
     }
 
     /* ==========================================================================
-       HERO TOKEN ANIMATIONS & COSMIC AURA
+       COLONNE GAUCHE (TITRE DÉBLOQUÉ & DESCRIPTION)
        ========================================================================== */
-    @keyframes tokenFloat {
+    .left-panel {
+      position: fixed;
+      left: 4.5vw;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(26vw, 400px);
+      z-index: 10;
+    }
+
+    /* ==========================================================================
+       PIÈCE CENTRALE GÉANTE (./token.png) — POSITIONNÉE AU-DESSUS DES CARTES
+       ========================================================================== */
+    @keyframes tokenLevitate {
       0%, 100% {
-        transform: translateY(0px) rotate(0deg) scale(1);
+        transform: translateY(-10px);
       }
       50% {
-        transform: translateY(-10px) rotate(0.8deg) scale(1.015);
+        transform: translateY(8px);
       }
     }
 
-    @keyframes auraPulse {
+    @keyframes auraBreathe {
       0%, 100% {
-        opacity: 0.78;
+        opacity: 0.8;
         transform: translate(-50%, -50%) scale(1);
       }
       50% {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1.08);
+        transform: translate(-50%, -50%) scale(1.07);
       }
     }
 
-    .hero-token-wrapper {
-      position: relative;
+    .hero-token-stage {
+      position: fixed;
+      left: 50%;
+      top: 38%;
+      transform: translate(-50%, -50%);
+      width: clamp(320px, 48vh, 560px);
+      height: clamp(320px, 48vh, 560px);
+      z-index: 5;
+      pointer-events: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: tokenFloat 5.2s ease-in-out infinite;
+    }
+
+    .hero-token-levitate {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: tokenLevitate 5s ease-in-out infinite;
       will-change: transform;
     }
 
-    .hero-cosmic-aura {
+    /* Halo violet/magenta doux derrière la pièce (sans étoile ni reflet parasite) */
+    .hero-ambient-glow {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 128%;
-      height: 128%;
+      width: 124%;
+      height: 124%;
       border-radius: 9999px;
       background: radial-gradient(
         circle,
-        rgba(232, 121, 249, 0.52) 0%,
-        rgba(147, 51, 234, 0.34) 35%,
-        rgba(56, 189, 248, 0.14) 60%,
-        transparent 75%
+        rgba(217, 70, 239, 0.52) 0%,
+        rgba(139, 92, 246, 0.34) 38%,
+        rgba(56, 189, 248, 0.12) 64%,
+        transparent 76%
       );
-      filter: blur(26px);
-      pointer-events: none;
+      filter: blur(28px);
       z-index: 0;
-      animation: auraPulse 4.6s ease-in-out infinite;
+      animation: auraBreathe 4.6s ease-in-out infinite;
     }
 
-    /* ==========================================================================
-       FORTNITE REWARD ITEM CARDS (Bottom Center - Large Crisp Token View)
-       ========================================================================== */
-    .fn-reward-card {
+    .hero-token-media {
       position: relative;
-      width: clamp(118px, 16vh, 148px);
-      height: clamp(118px, 16vh, 148px);
-      padding: 10px;
-      background: radial-gradient(circle at 50% 45%, rgba(88, 72, 168, 0.72) 0%, rgba(42, 40, 108, 0.78) 65%, rgba(24, 24, 72, 0.88) 100%);
-      backdrop-filter: blur(6px);
-      border: 2px solid rgba(165, 180, 252, 0.42);
-      border-radius: 10px;
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.55),
-        inset 0 0 20px rgba(168, 85, 247, 0.25);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
-      cursor: pointer;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .fn-reward-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #60a5fa, #e879f9, #60a5fa);
-      opacity: 0.92;
-    }
-
-    .fn-reward-card:hover {
-      transform: translateY(-4px) scale(1.03);
-      border-color: rgba(255, 255, 255, 0.9);
-      box-shadow:
-        0 14px 30px rgba(168, 85, 247, 0.45),
-        0 0 0 2px rgba(255, 255, 255, 0.75);
-    }
-
-    .fn-reward-card.selected {
-      border: 3px solid #ffffff;
-      box-shadow:
-        0 0 26px rgba(255, 255, 255, 0.45),
-        0 0 32px rgba(217, 70, 239, 0.65);
-      transform: translateY(-2px) scale(1.02);
-    }
-
-    .card-token-img {
-      width: 82%;
-      height: 82%;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 4px 12px rgba(168, 85, 247, 0.55));
-      transition: transform 0.2s ease;
-    }
-
-    .fn-reward-card:hover .card-token-img {
-      transform: scale(1.05);
-    }
-      50% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1.18) rotate(12deg);
-      }
-    }
-
-    .hero-token-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: clamp(230px, 34vh, 380px) !important;
-      height: clamp(230px, 34vh, 380px) !important;
-      max-width: none !important;
-      max-height: none !important;
-      padding: 0 !important;
-      animation: tokenFloat 5.2s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    #heroTokenImg,
-    #heroTokenFallback,
-    #heroTokenFallback svg {
-      width: 100% !important;
-      height: 100% !important;
-      max-width: none !important;
-      max-height: none !important;
-      object-fit: contain !important;
-      display: block;
-    }
-
-    .hero-cosmic-aura {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 128%;
-      height: 128%;
-      border-radius: 9999px;
-      background: radial-gradient(
-        circle,
-        rgba(232, 121, 249, 0.52) 0%,
-        rgba(147, 51, 234, 0.34) 35%,
-        rgba(56, 189, 248, 0.14) 60%,
-        transparent 75%
-      );
-      filter: blur(26px);
-      pointer-events: none;
-      z-index: 0;
-      animation: auraPulse 4.6s ease-in-out infinite;
+      filter: drop-shadow(0 18px 36px rgba(139, 92, 246, 0.55));
     }
 
     /* ==========================================================================
-       FORTNITE REWARD ITEM CARDS (Bottom Center - Large Crisp Token View)
+       COLONNE DROITE (DÉTAILS DE LA RÉCOMPENSE SÉLECTIONNÉE)
        ========================================================================== */
-    .fn-reward-card {
-      position: relative;
-      width: clamp(135px, 18vh, 210px) !important;
-      height: clamp(135px, 18vh, 210px) !important;
-      max-width: none !important;
-      max-height: none !important;
-      padding: 0 !important;
-      background: radial-gradient(circle at 50% 45%, rgba(88, 72, 168, 0.72) 0%, rgba(42, 40, 108, 0.78) 65%, rgba(24, 24, 72, 0.88) 100%);
-      backdrop-filter: blur(6px);
-      border: 2px solid rgba(165, 180, 252, 0.42);
-      border-radius: 10px;
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.55),
-        inset 0 0 20px rgba(168, 85, 247, 0.25);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
-      cursor: pointer;
-      overflow: hidden;
+    .right-panel {
+      position: fixed;
+      right: 4.5vw;
+      top: 43%;
+      transform: translateY(-50%);
+      width: min(23vw, 350px);
+      z-index: 10;
+    }
+
+    /* ==========================================================================
+       DOCK INFÉRIEUR CENTRÉ : 2 CARTES + BOUTON RÉCLAMEZ TOUT
+       ========================================================================== */
+    .bottom-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 5.5vh;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.2vh;
+      z-index: 15;
+    }
+
+    .cards-row {
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 1.4vw;
     }
 
+    .fn-reward-card {
+      position: relative;
+      width: clamp(130px, 16.5vh, 195px);
+      height: clamp(130px, 16.5vh, 195px);
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 50% 46%, rgba(124, 58, 237, 0.34) 0%, rgba(24, 28, 72, 0.58) 72%, rgba(16, 19, 54, 0.78) 100%);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(180, 195, 255, 0.35);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.55),
+        inset 0 0 22px rgba(168, 85, 247, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Barre d'accentuation colorée en bas de chaque carte */
     .fn-reward-card::after {
       content: '';
       position: absolute;
@@ -317,151 +271,212 @@
 
     .fn-reward-card:hover {
       transform: translateY(-4px) scale(1.03);
-      border-color: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 255, 255, 0.85);
       box-shadow:
-        0 14px 30px rgba(168, 85, 247, 0.45),
-        0 0 0 2px rgba(255, 255, 255, 0.75);
+        0 14px 32px rgba(168, 85, 247, 0.45),
+        0 0 18px rgba(255, 255, 255, 0.35);
     }
 
     .fn-reward-card.selected {
-      border: 3px solid #ffffff;
+      border: 3.5px solid #ffffff;
       box-shadow:
-        0 0 26px rgba(255, 255, 255, 0.45),
-        0 0 32px rgba(217, 70, 239, 0.65);
+        0 0 22px rgba(255, 255, 255, 0.55),
+        0 0 34px rgba(192, 132, 252, 0.55);
       transform: translateY(-2px) scale(1.02);
     }
 
-    .card-token-img,
-    .card-token-fallback,
-    .card-token-fallback svg {
-      width: 86% !important;
-      height: 86% !important;
-      max-width: none !important;
-      max-height: none !important;
-      object-fit: contain !important;
-      display: block;
-      filter: drop-shadow(0 4px 12px rgba(168, 85, 247, 0.55));
-      transition: transform 0.2s ease;
+    /* Jeton remplissant 88% de la carte carrée */
+    .card-token-media {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(139, 92, 246, 0.6));
+      transition: transform 0.22s ease;
+      pointer-events: none;
     }
 
-    .fn-reward-card:hover .card-token-img,
-    .fn-reward-card:hover .card-token-fallback {
-      transform: scale(1.05);
+    .fn-reward-card:hover .card-token-media {
+      transform: scale(1.04);
+    }
+
+    /* Badge de validation après réclamation */
+    .claimed-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #22c55e;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      z-index: 4;
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+
+    .fn-reward-card.is-claimed .claimed-badge {
+      transform: scale(1);
+      opacity: 1;
     }
 
     /* ==========================================================================
-       CLAIM ALL BUTTON
+       BOUTON PILULE BLANC : RÉCLAMEZ TOUT
        ========================================================================== */
     .fn-claim-btn {
+      width: clamp(275px, 34.5vh, 405px);
+      height: clamp(46px, 5.8vh, 64px);
+      border-radius: 999px;
       background: #ffffff;
-      color: #0b0c18;
+      color: #0e122b;
       font-family: var(--font-body);
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      font-size: clamp(14px, 1.8vh, 20px);
       text-transform: uppercase;
-      border-radius: 9999px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), 0 0 20px rgba(255, 255, 255, 0.2);
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, box-shadow 0.16s ease;
+      border: none;
+      box-shadow:
+        0 8px 26px rgba(0, 0, 0, 0.5),
+        0 0 24px rgba(255, 255, 255, 0.28);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .fn-claim-btn:hover {
-      transform: scale(1.05);
+      transform: scale(1.04);
       background: #f8fafc;
-      box-shadow: 0 8px 30px rgba(255, 255, 255, 0.38);
+      box-shadow:
+        0 10px 32px rgba(0, 0, 0, 0.55),
+        0 0 30px rgba(255, 255, 255, 0.55);
     }
 
     .fn-claim-btn:active {
       transform: scale(0.97);
     }
 
-    /* Claim Flash Overlay */
-    @keyframes claimFlashAnim {
-      0% { opacity: 0.85; }
-      100% { opacity: 0; }
-    }
-
-    .claim-flash {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.95) 0%, rgba(232, 121, 249, 0.6) 45%, transparent 80%);
-      animation: claimFlashAnim 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .fn-claim-btn.claimed-state {
+      background: #e0e7ff;
+      color: #1e1b4b;
     }
 
     /* ==========================================================================
-       DISCREET FULLSCREEN TOGGLE BUTTON
+       BOUTON PLEIN ÉCRAN DISCRET (COIN SUPÉRIEUR DROIT)
        ========================================================================== */
     .fullscreen-btn {
       position: fixed;
       top: 16px;
       right: 16px;
       z-index: 35;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 9999px;
-      background: rgba(15, 18, 48, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: rgba(255, 255, 255, 0.78);
+      background: rgba(15, 18, 48, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
       backdrop-filter: blur(8px);
+      opacity: 0.45;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: opacity 0.3s ease, transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: opacity 0.25s ease, transform 0.2s ease, background-color 0.2s ease;
     }
 
     .fullscreen-btn:hover {
-      background: rgba(35, 38, 92, 0.78);
-      border-color: rgba(255, 255, 255, 0.65);
-      color: #ffffff;
-      transform: scale(1.07);
       opacity: 1 !important;
+      transform: scale(1.08);
+      background: rgba(35, 38, 92, 0.85);
     }
 
-    /* Ultra-discreet when already in fullscreen (reveals on hover) */
     body.is-fullscreen .fullscreen-btn {
-      opacity: 0.14;
+      opacity: 0.12;
+    }
+
+    /* ==========================================================================
+       EFFETS VISUELS LORS DU CLIC SUR "RÉCLAMEZ TOUT"
+       ========================================================================== */
+    @keyframes claimScreenFlash {
+      0% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+
+    .claim-flash-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.95) 0%, rgba(217, 70, 239, 0.55) 45%, transparent 78%);
+      animation: claimScreenFlash 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 28;
+      border-radius: 9999px;
+      will-change: transform, opacity;
+    }
+
+    /* Adaptation responsive pour écrans étroits */
+    @media (max-width: 900px) {
+      .left-panel {
+        left: 3.5vw;
+        top: 14%;
+        transform: none;
+        width: 44vw;
+      }
+      .right-panel {
+        right: 3.5vw;
+        top: 14%;
+        transform: none;
+        width: 42vw;
+      }
+      .hero-token-stage {
+        top: 49%;
+        width: clamp(230px, 34vh, 360px);
+        height: clamp(230px, 34vh, 360px);
+      }
     }
   </style>
 </head>
-<body class="relative h-screen w-full flex flex-col justify-between overflow-hidden" ondblclick="toggleFullscreen(event)">
+<body ondblclick="toggleFullscreen(event)">
 
-  <!-- 1. GALAXY FALLBACK BACKGROUND + CANVAS STARS -->
-  <div class="galaxy-backdrop" id="galaxyBackdrop"></div>
+  <!-- 1. ARRIÈRE-PLAN GALAXIE : ./fond.png + SECOURS COSMIQUE -->
+  <div class="galaxy-fallback"></div>
   <canvas id="starfield-canvas"></canvas>
-
-  <!-- 2. USER BACKGROUND IMAGE: fond.png -->
   <img
     id="bgImage"
     src="./fond.png"
-    alt="Galaxy Background"
+    alt="Fond Galaxie"
     class="custom-bg-image"
     onerror="this.style.display='none';"
   />
-
-  <!-- 3. SUBTLE VIGNETTE FOR CONTRAST -->
   <div class="vignette-overlay"></div>
 
-  <!-- DISCREET FULLSCREEN BUTTON (Top Right) -->
+  <!-- BOUTON PLEIN ÉCRAN DISCRET -->
   <button
     type="button"
     id="fullscreenBtn"
     onclick="toggleFullscreen(event)"
-    title="Plein écran (F)"
+    title="Plein écran (F ou double-clic)"
     aria-label="Basculer en plein écran"
     class="fullscreen-btn focus:outline-none"
   >
-    <!-- Enter Fullscreen Icon -->
-    <svg id="fsEnterIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg id="fsEnterIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M8 3H5a2 2 0 0 0-2 2v3" />
       <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
       <path d="M3 16v3a2 2 0 0 0 2 2h3" />
       <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
     </svg>
-    <!-- Exit Fullscreen Icon -->
-    <svg id="fsExitIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg id="fsExitIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M8 3v3a2 2 0 0 1-2 2H3" />
       <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
       <path d="M3 16h3a2 2 0 0 1 2 2v3" />
@@ -469,161 +484,130 @@
     </svg>
   </button>
 
-  <!-- 4. MAIN FORTNITE REWARD CONTENT GRID -->
-  <main class="relative z-10 h-full w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 pt-[3vh] pb-[3.5vh] flex flex-col justify-between">
+  <!-- 2. COLONNE GAUCHE : TITRE & DESCRIPTION OFFICIELLE -->
+  <section class="left-panel">
+    <h1 class="fn-headline text-[clamp(2rem,3.4vw,3.35rem)] text-white mb-[1.6vh]">
+      ACCÈS INFINI<br />
+      À LA BOUTIQUE<br />
+      DÉBLOQUÉ !
+    </h1>
 
-    <!-- UPPER/MIDDLE 3-COLUMN SHOWCASE -->
-    <div class="my-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-4 lg:gap-4 w-full">
+    <p class="fn-body-copy text-[clamp(0.78rem,0.92vw,0.96rem)] font-normal mb-[1.5vh]">
+      Envahissez la boutique d'objets Fortnite... deux fois ! Activez la Boutique Infinie une fois en 2026 et une fois en 2027. À chaque fois, vous pouvez obtenir gratuitement tout objet vendu contre des V-Bucks dans la boutique d'objets Fortnite pendant 14 jours à compter de l'activation. Les offres en argent réel, les cadeaux et les niveaux/récompenses de passe sont exclus, et vous ne pouvez obtenir qu'un seul acolyte gratuit que vous ne possédez pas déjà. Cette récompense n'est pas transférable.
+    </p>
 
-      <!-- LEFT COLUMN: UNLOCKED TITLE & DESCRIPTION (~30%) -->
-      <section class="hidden lg:flex lg:col-span-4 xl:col-span-4 flex-col items-start text-left max-w-[440px] mx-0">
-        <h1 class="fn-headline text-[2.4rem] xl:text-[3.35rem] text-white tracking-wide mb-3">
-          ACCÈS INFINI<br />
-          À LA BOUTIQUE<br />
-          DÉBLOQUÉ !
-        </h1>
+    <p class="fn-body-copy text-[clamp(0.78rem,0.92vw,0.96rem)] font-normal">
+      Protégez votre compte ! Apprenez-en davantage sur l'authentification à deux facteurs (activez-la si ce n'est pas déjà fait) et sécurisez votre compte sur <span class="font-semibold text-white">fn.gg/2FA</span>
+    </p>
+  </section>
 
-        <p class="fn-body-copy text-[0.86rem] xl:text-[0.95rem] font-normal mb-4">
-          Envahissez la boutique d'objets Fortnite... deux fois ! Activez la boutique infinie une fois en 2026 et une fois en 2027. À chaque fois, vous pourrez obtenir gratuitement n'importe lequel des objets vendus avec des V-Bucks dans la boutique d'objets Fortnite. Les offres en argent réel, les cadeaux et les récompenses des passes sont exclus, et vous ne pouvez obtenir qu'un seul acolyte gratuit que vous ne possédez pas déjà. Cette récompense n'est pas transférable.
-        </p>
+  <!-- 3. PIÈCE CENTRALE GÉANTE : ./token.png -->
+  <section class="hero-token-stage" aria-label="Jeton Boutique Infinie">
+    <div class="hero-token-levitate">
+      <div class="hero-ambient-glow"></div>
+      <img
+        id="heroTokenImg"
+        src="./token.png"
+        alt="Pièce Boutique Infinie"
+        class="hero-token-media"
+        onerror="handleTokenError(this, 'heroTokenFallback')"
+      />
+      <div id="heroTokenFallback" class="hidden hero-token-media flex items-center justify-center"></div>
+    </div>
+  </section>
 
-        <p class="fn-body-copy text-[0.86rem] xl:text-[0.95rem] font-normal">
-          Protégez votre compte ! Apprenez-en davantage sur l'authentification à deux facteurs (activez-la si ce n'est pas déjà fait) et protégez votre compte sur : <span class="font-medium text-white">fn.gg/2FA</span>
-        </p>
-      </section>
+  <!-- 4. COLONNE DROITE : DÉTAILS DE LA RÉCOMPENSE SÉLECTIONNÉE -->
+  <section class="right-panel">
+    <div class="fn-eyebrow text-[clamp(0.7rem,0.82vw,0.85rem)] mb-[0.5vh]">
+      BOUTIQUE INFINIE
+    </div>
+    <h2 id="detailTitle" class="fn-headline text-[clamp(1.65rem,2.5vw,2.45rem)] text-white mb-[1.2vh]">
+      ACCÈS INFINI AUX<br />
+      BOUTIQUES (2026)
+    </h2>
+    <p id="detailDesc" class="fn-body-copy text-[clamp(0.78rem,0.92vw,0.96rem)] font-normal">
+      Envahissez la boutique d'objets Fortnite pendant 14 jours à compter de l'activation.
+    </p>
+  </section>
 
-      <!-- CENTER COLUMN: HERO FLOATING COIN / TOKEN (~40%) -->
-      <section class="lg:col-span-5 xl:col-span-5 flex items-center justify-center py-1">
-        <div id="center-token-wrap" class="hero-token-wrapper">
-          <!-- Ambient Pink/Purple/Cyan Glow (No star/flare) -->
-          <div class="hero-cosmic-aura"></div>
-
-          <!-- User Token Image: token.png -->
-          <img
-            id="heroTokenImg"
-            src="./token.png"
-            alt="Infinite Shop Token"
-            class="relative z-10 drop-shadow-[0_16px_38px_rgba(168,85,247,0.55)]"
-            onerror="handleTokenError(this, 'heroTokenFallback')"
-          />
-
-          <!-- Built-in SVG Fallback Emblem (only shown if token.png is not yet in folder) -->
-          <div id="heroTokenFallback" class="hidden relative z-10 flex items-center justify-center"></div>
-        </div>
-      </section>
-
-      <!-- RIGHT COLUMN: SELECTED REWARD DETAILS (~30%) -->
-      <section class="hidden lg:flex lg:col-span-3 xl:col-span-3 flex-col items-start text-left max-w-[360px] pl-4">
-        <span id="detailCategory" class="fn-sub-category text-[0.78rem] xl:text-[0.84rem] mb-1">
-          BOUTIQUE INFINIE
+  <!-- 5. DOCK INFÉRIEUR CENTRÉ : 2 CARTES + BOUTON RÉCLAMEZ TOUT -->
+  <footer class="bottom-dock">
+    <div class="cards-row">
+      <!-- Carte 1 : 2026 (Sélectionnée par défaut) -->
+      <button
+        type="button"
+        id="rewardCard0"
+        onclick="selectCard(0)"
+        aria-label="Accès infini aux boutiques 2026"
+        class="fn-reward-card selected focus:outline-none"
+      >
+        <span class="claimed-badge" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
         </span>
-        <h2 id="detailTitle" class="fn-headline text-[1.95rem] xl:text-[2.45rem] text-white mb-2">
-          ACCÈS INFINI AUX<br />
-          BOUTIQUES (2026)
-        </h2>
-        <p id="detailDesc" class="fn-body-copy text-[0.86rem] xl:text-[0.95rem] font-normal">
-          Envahissez la boutique d'objets pendant 14 jours à compter de l'activation.
-        </p>
-      </section>
-
-    </div>
-
-    <!-- BOTTOM CENTER SECTION: TWO LARGE TOKEN CARDS + RÉCLAMEZ TOUT BUTTON -->
-    <footer class="w-full flex flex-col items-center justify-end shrink-0 z-20">
-
-      <!-- Two Token Reward Cards -->
-      <div class="flex items-center justify-center gap-4 sm:gap-5 mb-[2.2vh]">
-        <!-- Card 1: 2026 Access -->
-        <button
-          type="button"
-          onclick="selectCard(0)"
-          id="rewardCard0"
-          aria-label="Accès infini aux boutiques 2026"
-          class="fn-reward-card selected focus:outline-none"
-        >
-          <img
-            src="./token.png"
-            alt="Jeton 2026"
-            class="card-token-img"
-            onerror="handleTokenError(this, 'cardFallback0')"
-          />
-          <div id="cardFallback0" class="hidden card-token-fallback flex items-center justify-center"></div>
-        </button>
-
-        <!-- Card 2: 2027 Access -->
-        <button
-          type="button"
-          onclick="selectCard(1)"
-          id="rewardCard1"
-          aria-label="Accès infini aux boutiques 2027"
-          class="fn-reward-card focus:outline-none"
-        >
-          <img
-            src="./token.png"
-            alt="Jeton 2027"
-            class="card-token-img"
-            onerror="handleTokenError(this, 'cardFallback1')"
-          />
-          <div id="cardFallback1" class="hidden card-token-fallback flex items-center justify-center"></div>
-        </button>
-      </div>
-
-      <!-- RÉCLAMEZ TOUT Button -->
-      <button
-        type="button"
-        id="claimAllBtn"
-        onclick="handleClaimAll()"
-        class="fn-claim-btn px-12 sm:px-16 py-3 sm:py-3.5 text-[0.95rem] sm:text-[1.08rem]"
-      >
-        RÉCLAMEZ TOUT
+        <img
+          src="./token.png"
+          alt="Jeton 2026"
+          class="card-token-media"
+          onerror="handleTokenError(this, 'cardFallback0')"
+        />
+        <div id="cardFallback0" class="hidden card-token-media flex items-center justify-center"></div>
       </button>
 
-    </footer>
-  </main>
-
-  <!-- CLAIM CONFIRMATION TOAST / OVERLAY (Non-intrusive, no alert()) -->
-  <div
-    id="claimedModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4"
-  >
-    <div class="bg-[#111336] border-2 border-purple-400/60 rounded-2xl max-w-md w-full p-7 text-center shadow-[0_0_50px_rgba(168,85,247,0.5)] transform transition-all">
-      <div class="fn-sub-category text-xs mb-1">RÉCOMPENSES AJOUTÉES AU CASIER</div>
-      <h3 class="fn-headline text-3xl sm:text-4xl text-white mb-3">2X JETONS BOUTIQUE INFINIE RÉCLAMÉS !</h3>
-      <p class="text-slate-200 text-sm sm:text-base mb-6 leading-relaxed">
-        Vos jetons d'accès <span class="text-white font-semibold">2026</span> et <span class="text-white font-semibold">2027</span> sont prêts. Activez chaque jeton pendant l'année correspondante pour obtenir gratuitement les objets en V-Bucks pendant 14 jours.
-      </p>
+      <!-- Carte 2 : 2027 -->
       <button
         type="button"
-        onclick="resetClaimState()"
-        class="fn-claim-btn px-10 py-3 text-sm"
+        id="rewardCard1"
+        onclick="selectCard(1)"
+        aria-label="Accès infini aux boutiques 2027"
+        class="fn-reward-card focus:outline-none"
       >
-        CONTINUER
+        <span class="claimed-badge" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </span>
+        <img
+          src="./token.png"
+          alt="Jeton 2027"
+          class="card-token-media"
+          onerror="handleTokenError(this, 'cardFallback1')"
+        />
+        <div id="cardFallback1" class="hidden card-token-media flex items-center justify-center"></div>
       </button>
     </div>
-  </div>
+
+    <!-- Bouton Pilule Blanc -->
+    <button
+      type="button"
+      id="claimAllBtn"
+      onclick="handleClaimToggle()"
+      class="fn-claim-btn focus:outline-none"
+    >
+      RÉCLAMEZ TOUT
+    </button>
+  </footer>
 
   <script>
     /* ==========================================================================
-       1. HIGH-DETAIL FALLBACK TOKEN SVG GENERATOR
-       If "token.png" is not yet present in the same directory, this renders an
-       accurate Fortnite Infinite Shop compass-coin emblem so the preview is
-       immediately faithful, and automatically hides if "token.png" loads.
+       1. RENDU SVG DE SECOURS SI ./token.png EST ABSENT DU DOSSIER
        ========================================================================== */
     function createFallbackTokenSVG(uid) {
       return `
         <svg viewBox="0 0 400 400" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <radialGradient id="coreGlow_${uid}" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#f0abfc" />
-              <stop offset="38%" stop-color="#d946ef" />
+              <stop offset="0%" stop-color="#f5d0fe" />
+              <stop offset="35%" stop-color="#d946ef" />
               <stop offset="72%" stop-color="#7e22ce" />
               <stop offset="100%" stop-color="#3b0764" />
             </radialGradient>
             <linearGradient id="rimMetal_${uid}" x1="15%" y1="10%" x2="85%" y2="90%">
               <stop offset="0%" stop-color="#f5d0fe" />
-              <stop offset="28%" stop-color="#a5b4fc" />
-              <stop offset="55%" stop-color="#6366f1" />
-              <stop offset="82%" stop-color="#c084fc" />
+              <stop offset="30%" stop-color="#93c5fd" />
+              <stop offset="60%" stop-color="#6366f1" />
+              <stop offset="85%" stop-color="#c084fc" />
               <stop offset="100%" stop-color="#e0e7ff" />
             </linearGradient>
             <linearGradient id="rimInner_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -640,50 +624,44 @@
             </filter>
           </defs>
 
-          <!-- 4 Compass Cardinal Spikes -->
-          <g fill="url(#rimMetal_${uid})" stroke="#311042" stroke-width="2.5">
-            <!-- Top Point -->
-            <polygon points="200,14 224,68 200,58 176,68" />
-            <!-- Bottom Point -->
-            <polygon points="200,386 224,332 200,342 176,332" />
-            <!-- Left Point -->
-            <polygon points="14,200 68,176 58,200 68,224" />
-            <!-- Right Point -->
-            <polygon points="386,200 332,176 342,200 332,224" />
+          <!-- 4 pointes cardinales de boussole -->
+          <g fill="url(#rimMetal_${uid})" stroke="#2e1065" stroke-width="2.5">
+            <polygon points="200,12 225,68 200,58 175,68" />
+            <polygon points="200,388 225,332 200,342 175,332" />
+            <polygon points="12,200 68,175 58,200 68,225" />
+            <polygon points="388,200 332,175 342,200 332,225" />
           </g>
 
-          <!-- Outer Metallic Beveled Ring -->
-          <circle cx="200" cy="200" r="144" fill="url(#rimMetal_${uid})" stroke="#2e1065" stroke-width="4" />
+          <!-- Anneau extérieur biseauté -->
+          <circle cx="200" cy="200" r="146" fill="url(#rimMetal_${uid})" stroke="#2e1065" stroke-width="4" />
           <circle cx="200" cy="200" r="124" fill="url(#rimInner_${uid})" />
 
-          <!-- Subtle Compass Tick Marks on Ring -->
-          <g stroke="#e9d5ff" stroke-width="2.5" opacity="0.65">
-            <line x1="200" y1="62" x2="200" y2="74" />
-            <line x1="200" y1="326" x2="200" y2="338" />
-            <line x1="62" y1="200" x2="74" y2="200" />
-            <line x1="326" y1="200" x2="338" y2="200" />
-            <line x1="103" y1="103" x2="112" y2="112" />
-            <line x1="288" y1="288" x2="297" y2="297" />
-            <line x1="297" y1="103" x2="288" y2="112" />
-            <line x1="112" y1="288" x2="103" y2="297" />
+          <!-- Graduations cardinales et diagonales -->
+          <g stroke="#e9d5ff" stroke-width="2.5" opacity="0.7">
+            <line x1="200" y1="60" x2="200" y2="74" />
+            <line x1="200" y1="326" x2="200" y2="340" />
+            <line x1="60" y1="200" x2="74" y2="200" />
+            <line x1="326" y1="200" x2="340" y2="200" />
+            <line x1="102" y1="102" x2="112" y2="112" />
+            <line x1="288" y1="288" x2="298" y2="298" />
+            <line x1="298" y1="102" x2="288" y2="112" />
+            <line x1="112" y1="288" x2="102" y2="298" />
           </g>
 
-          <!-- Inner Radiant Magenta/Purple Energy Core -->
-          <circle cx="200" cy="200" r="112" fill="url(#coreGlow_${uid})" stroke="#f0abfc" stroke-width="3" />
-
-          <!-- Subtle Diagonal Energy Sheen -->
+          <!-- Cœur énergétique magenta/violet -->
+          <circle cx="200" cy="200" r="113" fill="url(#coreGlow_${uid})" stroke="#f0abfc" stroke-width="3" />
           <ellipse cx="172" cy="162" rx="68" ry="44" transform="rotate(-28 172 162)" fill="#ffffff" opacity="0.16" />
 
-          <!-- Glowing White Infinity Emblem -->
+          <!-- Symbole Infini blanc lumineux -->
           <path
-            d="M 148 200
-               C 148 173, 180 173, 200 200
-               C 220 227, 252 227, 252 200
-               C 252 173, 220 173, 200 200
-               C 180 227, 148 227, 148 200 Z"
+            d="M 146 200
+               C 146 172, 179 172, 200 200
+               C 221 228, 254 228, 254 200
+               C 254 172, 221 172, 200 200
+               C 179 228, 146 228, 146 200 Z"
             fill="none"
             stroke="#ffffff"
-            stroke-width="19"
+            stroke-width="20"
             stroke-linecap="round"
             stroke-linejoin="round"
             filter="url(#whiteGlow_${uid})"
@@ -702,18 +680,16 @@
     }
 
     /* ==========================================================================
-       2. INTERACTIVE REWARD CARD SELECTION (2026 vs 2027)
+       2. SÉLECTION DYNAMIQUE ENTRE LES CARTES 2026 ET 2027
        ========================================================================== */
-    const rewardDetails = [
+    const rewardItems = [
       {
-        category: 'BOUTIQUE INFINIE',
         title: 'ACCÈS INFINI AUX<br />BOUTIQUES (2026)',
-        desc: "Envahissez la boutique d'objets pendant 14 jours à compter de l'activation."
+        desc: "Envahissez la boutique d'objets Fortnite pendant 14 jours à compter de l'activation."
       },
       {
-        category: 'BOUTIQUE INFINIE',
         title: 'ACCÈS INFINI AUX<br />BOUTIQUES (2027)',
-        desc: "Envahissez la boutique d'objets pendant 14 jours à compter de l'activation en 2027."
+        desc: "Envahissez la boutique d'objets Fortnite pendant 14 jours à compter de l'activation."
       }
     ];
 
@@ -721,106 +697,122 @@
       const card0 = document.getElementById('rewardCard0');
       const card1 = document.getElementById('rewardCard1');
 
-      if (index === 0) {
-        card0.classList.add('selected');
-        card1.classList.remove('selected');
-      } else {
-        card1.classList.add('selected');
-        card0.classList.remove('selected');
-      }
+      card0.classList.toggle('selected', index === 0);
+      card1.classList.toggle('selected', index === 1);
 
-      document.getElementById('detailCategory').textContent = rewardDetails[index].category;
-      document.getElementById('detailTitle').innerHTML = rewardDetails[index].title;
-      document.getElementById('detailDesc').textContent = rewardDetails[index].desc;
+      document.getElementById('detailTitle').innerHTML = rewardItems[index].title;
+      document.getElementById('detailDesc').textContent = rewardItems[index].desc;
     }
 
     /* ==========================================================================
-       3. CLAIM ALL INTERACTION & VISUAL FLASH
+       3. INTERACTION "RÉCLAMEZ TOUT" (FLASH, PARTICULES, BADGES & BASCULE)
        ========================================================================== */
-    function handleClaimAll() {
-      // Trigger bright Fortnite screen flash
-      const flash = document.createElement('div');
-      flash.className = 'claim-flash';
-      document.body.appendChild(flash);
-      setTimeout(() => flash.remove(), 800);
+    let isClaimed = false;
 
-      // Update button state & show confirmation modal
-      const btn = document.getElementById('claimAllBtn');
-      btn.textContent = 'RÉCLAMÉ !';
+    function spawnClaimParticles() {
+      const colors = ['#ffffff', '#f0abfc', '#c084fc', '#60a5fa', '#e879f9'];
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight * 0.42;
 
-      setTimeout(() => {
-        const modal = document.getElementById('claimedModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }, 260);
+      for (let i = 0; i < 38; i++) {
+        const p = document.createElement('div');
+        p.className = 'burst-particle';
+        const size = Math.random() * 8 + 4;
+        const angle = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.25;
+        const velocity = Math.random() * 260 + 120;
+        const dx = Math.cos(angle) * velocity;
+        const dy = Math.sin(angle) * velocity;
+
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.left = `${centerX}px`;
+        p.style.top = `${centerY}px`;
+        p.style.backgroundColor = colors[i % colors.length];
+        p.style.boxShadow = `0 0 12px ${colors[i % colors.length]}`;
+        document.body.appendChild(p);
+
+        p.animate(
+          [
+            { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.15)`, opacity: 0 }
+          ],
+          {
+            duration: 650 + Math.random() * 300,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            fill: 'forwards'
+          }
+        ).onfinish = () => p.remove();
+      }
     }
 
-    function resetClaimState() {
-      const modal = document.getElementById('claimedModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-
+    function handleClaimToggle() {
       const btn = document.getElementById('claimAllBtn');
-      btn.textContent = 'RÉCLAMEZ TOUT';
+      const card0 = document.getElementById('rewardCard0');
+      const card1 = document.getElementById('rewardCard1');
+
+      if (!isClaimed) {
+        isClaimed = true;
+
+        // Flash lumineux style Fortnite
+        const flash = document.createElement('div');
+        flash.className = 'claim-flash-layer';
+        document.body.appendChild(flash);
+        setTimeout(() => flash.remove(), 750);
+
+        spawnClaimParticles();
+
+        card0.classList.add('is-claimed');
+        card1.classList.add('is-claimed');
+        btn.textContent = 'RÉCLAMÉ !';
+        btn.classList.add('claimed-state');
+      } else {
+        // Permet de rejouer l'animation à volonté
+        isClaimed = false;
+        card0.classList.remove('is-claimed');
+        card1.classList.remove('is-claimed');
+        btn.textContent = 'RÉCLAMEZ TOUT';
+        btn.classList.remove('claimed-state');
+      }
     }
 
     /* ==========================================================================
-       4. FULLSCREEN MODE (Button, 'F' Key & Double-Click)
+       4. MODE PLEIN ÉCRAN (BOUTON DISCRET, TOUCHE 'F' ET DOUBLE-CLIC)
        ========================================================================== */
     function toggleFullscreen(event) {
       if (event) {
-        // Avoid triggering double-click fullscreen when clicking interactive buttons
         if (event.type === 'dblclick' && event.target.closest('button')) return;
         event.stopPropagation();
       }
 
       const doc = document;
       const docEl = doc.documentElement;
-
       const isFull = doc.fullscreenElement || doc.webkitFullscreenElement || doc.mozFullScreenElement || doc.msFullscreenElement;
 
       if (!isFull) {
-        const requestFs = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.mozRequestFullScreen || docEl.msRequestFullscreen;
-        if (requestFs) {
-          requestFs.call(docEl).catch(() => {});
-        }
+        const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.mozRequestFullScreen || docEl.msRequestFullscreen;
+        if (req) req.call(docEl).catch(() => {});
       } else {
-        const exitFs = doc.exitFullscreen || doc.webkitExitFullscreen || doc.mozCancelFullScreen || doc.msExitFullscreen;
-        if (exitFs) {
-          exitFs.call(doc).catch(() => {});
-        }
+        const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.mozCancelFullScreen || doc.msExitFullscreen;
+        if (exit) exit.call(doc).catch(() => {});
       }
     }
 
-    function updateFullscreenUI() {
+    function syncFullscreenUI() {
       const isFull = Boolean(
         document.fullscreenElement ||
         document.webkitFullscreenElement ||
         document.mozFullScreenElement ||
         document.msFullscreenElement
       );
-
-      const enterIcon = document.getElementById('fsEnterIcon');
-      const exitIcon = document.getElementById('fsExitIcon');
-      const btn = document.getElementById('fullscreenBtn');
-
-      if (isFull) {
-        document.body.classList.add('is-fullscreen');
-        enterIcon.classList.add('hidden');
-        exitIcon.classList.remove('hidden');
-        btn.title = 'Quitter le plein écran (F ou Échap)';
-      } else {
-        document.body.classList.remove('is-fullscreen');
-        enterIcon.classList.remove('hidden');
-        exitIcon.classList.add('hidden');
-        btn.title = 'Plein écran (F)';
-      }
+      document.body.classList.toggle('is-fullscreen', isFull);
+      document.getElementById('fsEnterIcon').classList.toggle('hidden', isFull);
+      document.getElementById('fsExitIcon').classList.toggle('hidden', !isFull);
     }
 
-    document.addEventListener('fullscreenchange', updateFullscreenUI);
-    document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
-    document.addEventListener('mozfullscreenchange', updateFullscreenUI);
-    document.addEventListener('MSFullscreenChange', updateFullscreenUI);
+    document.addEventListener('fullscreenchange', syncFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+    document.addEventListener('mozfullscreenchange', syncFullscreenUI);
+    document.addEventListener('MSFullscreenChange', syncFullscreenUI);
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'f' || e.key === 'F') {
@@ -829,7 +821,7 @@
     });
 
     /* ==========================================================================
-       5. SUBTLE COSMIC STARFIELD CANVAS (Enhances fallback galaxy background)
+       5. CHAMP D'ÉTOILES ANIMÉ EN ARRIÈRE-PLAN (SECOURS SI fond.png ABSENT)
        ========================================================================== */
     (function initStarfield() {
       const canvas = document.getElementById('starfield-canvas');
@@ -839,16 +831,12 @@
       function resize() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        createStars();
-      }
-
-      function createStars() {
-        const count = Math.floor((canvas.width * canvas.height) / 9000);
+        const count = Math.floor((canvas.width * canvas.height) / 8500);
         stars = Array.from({ length: count }, () => ({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
           r: Math.random() * 1.4 + 0.3,
-          alpha: Math.random() * 0.75 + 0.15,
+          alpha: Math.random() * 0.75 + 0.2,
           speed: Math.random() * 0.015 + 0.004,
           phase: Math.random() * Math.PI * 2
         }));
